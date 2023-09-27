@@ -5,7 +5,7 @@ The utility tool validate the following pre-requisites requirements.
 
 == Syntax
 
-Usage: pce_precheck <node type> [<mnc size>]
+=== Usage: pce_precheck <node type> [<mnc size>]
 
   Check compatibility with Illumio PCE version 19.3 20.0
   <node type>  One of: snc, core, data
@@ -14,7 +14,7 @@ Usage: pce_precheck <node type> [<mnc size>]
 
 == Example Output
 
-# ./pce_precheck  core 2x2small
+=== # ./pce_precheck  core 2x2small
 
   Note: To run a python file
   # python pce_precheck.py core 2x2small
