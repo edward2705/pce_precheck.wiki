@@ -8,9 +8,113 @@ The utility tool validate the following pre-requisites requirements.
 Usage: pce_precheck <node type> [<mnc size>]
 
   Check compatibility with Illumio PCE version 19.3 20.0
-
   <node type>  One of: snc, core, data
   <mnc size>   One of: 2x2small, 2x2large, 4x2
                (for core or data nodes only; omit for snc)
 
+== Example Output
 
+# ./pce_precheck  core 2x2small
+
+  Note: To run a python file
+  # python pce_precheck.py core 2x2small
+
+  Illumio PCE Compatibility Report
+
+  PCE version: 19.3 20.0
+  Node type:   core (2x2small)
+
+  Machine & Operating System Checks:
+
+  Status Item                                Expected                                      Actual
+  ------ ----------------------------------- --------------------------------------------- ---------------------------------------------
+  [info] Hostname                            -                                             pcesb-core0
+  [info] Current Time                        -                                             Thu Jan 14 14:58:55 2021 UTC
+  [fail] NTP Time Sync                       synchronized                                  unknown
+  [pass] Locale                              en_US.UTF-8,en_GB.UTF-8                       en_US.UTF-8
+  [pass] Distribution                        centos,redhat,oracle                          centos
+  [fail] OS Release                          6.8,6.9,6.10,7.4,7.5,7.6,7.7,7.8              7.3
+  [info] Kernel Version                      -                                             3.10.0-514.el7.x86_64
+  [pass] Architecture                        x86_64                                        x86_64
+  [info] CPU Model                           -                                             Intel(R) Xeon(R) CPU           X5680  @ 3....
+  [info] Hypervisor                          -                                             VMware
+  [pass] CPU Speed                           2.1                                           3.33
+  [fail] Number of Cores                     8                                             2
+  [fail] RAM (GB)                            32                                            5.83
+
+  Kernel Setting Checks:
+
+  Status Item                                Expected                                      Actual
+  ------ ----------------------------------- --------------------------------------------- ---------------------------------------------
+  [pass] fs.file-max                         2000000                                       2000000
+  [pass] net.core.somaxconn                  16384                                         16384
+  [fail] net.nf_conntrack_max                1048576                                       unknown
+  [fail] net.netfilter.nf_conntrack_buckets  262144                                        unknown
+
+  Process/File Limit Checks:
+
+  Status Item                                Expected                                      Actual
+  ------ ----------------------------------- --------------------------------------------- ---------------------------------------------
+  [info] Method                              -                                             systemd
+  [info] illumio-pce.service installed       -                                             yes
+  [fail] CORE                                0                                             18446744073709551615
+  [pass] NPROC                               65535                                         65535
+  [pass] NOFILE                              65535                                         65535
+
+  Listening Port Checks:
+
+  Status Item                                Expected                                      Actual
+  ------ ----------------------------------- --------------------------------------------- ---------------------------------------------
+  [fail] TCP 3100-3600                       none                                          tcp:3100
+  [fail] TCP 3100-3600                       none                                          tcp:3101
+  [fail] TCP 3100-3600                       none                                          tcp:3200
+  [fail] TCP 3100-3600                       none                                          tcp:3201
+  [fail] TCP 3100-3600                       none                                          tcp:3500
+  [fail] TCP 3100-3600                       none                                          tcp:3600
+  [fail] TCP 5100-6300                       none                                          tcp:5200
+  [fail] TCP 8000-8400                       none                                          tcp:8080
+  [fail] TCP 8000-8400                       none                                          tcp:8085
+  [fail] TCP 8000-8400                       none                                          tcp:8300
+  [fail] TCP 8000-8400                       none                                          tcp:8301
+  [fail] TCP 8000-8400                       none                                          tcp:8302
+  [fail] TCP 11200-11300                     none                                          tcp:11211
+  [fail] TCP 24200-25300                     none                                          tcp:24220
+  [fail] UDP 8000-8400                       none                                          udp:8301
+  [fail] UDP 8000-8400                       none                                          udp:8302
+
+  Package Checks:
+
+  Status Item                                Expected                                      Actual
+  ------ ----------------------------------- --------------------------------------------- ---------------------------------------------
+  [pass] bash                                *                                             4.2.46-20.el7_2.x86_64
+  [pass] bzip2                               *                                             1.0.6-13.el7.x86_64
+  [pass] chkconfig                           *                                             1.7.2-1.el7.x86_64
+  [pass] coreutils                           8.4                                           8.22-18.el7.x86_64
+  [pass] findutils                           4.4.0                                         4.5.11-5.el7.x86_64
+  [pass] gawk                                3.1.7                                         4.0.2-4.el7.x86_64
+  [pass] glibc                               2.17                                          2.17-157.el7.x86_64
+  [pass] grep                                *                                             2.20-2.el7.x86_64
+  [pass] initscripts                         *                                             9.49.37-1.el7.x86_64
+  [fail] iptables-services                   *                                             unknown
+  [pass] libgcc                              4.8.5                                         4.8.5-11.el7.x86_64
+  [fail] libreswan                           3.29-1                                        3.25-4.8.el7_6.x86_64
+  [pass] libselinux                          2.5                                           2.5-6.el7.x86_64
+  [pass] libstdc++                           4.8.5                                         4.8.5-11.el7.x86_64
+  [pass] libuuid                             *                                             2.23.2-59.el7.x86_64
+  [pass] logrotate                           *                                             3.8.6-12.el7.x86_64
+  [pass] ncurses-libs                        5.9                                           5.9-13.20130511.el7.x86_64
+  [pass] net-tools                           2.0                                           2.0-0.17.20131004git.el7.x86_64
+  [fail] ntp                                 *                                             unknown
+  [pass] openssl                             1.0.2k                                        1.0.2k-12.el7.x86_64
+  [pass] openswan                            none                                          none
+  [pass] procps-ng                           3.3                                           3.3.10-10.el7.x86_64
+  [pass] readline                            6.2                                           6.2-9.el7.x86_64
+  [pass] rsyslog                             *                                             7.4.7-16.el7.x86_64
+  [pass] sed                                 *                                             4.2.2-5.el7.x86_64
+  [fail] shadow-utils                        4.2.0                                         4.1.5.1-24.el7.x86_64
+  [pass] strongswan                          none                                          none
+  [pass] tar                                 *                                             1.26-31.el7.x86_64
+  [pass] util-linux                          *                                             2.23.2-59.el7.x86_64
+  [pass] zlib                                1.2.7                                         1.2.7-17.el7.x86_64
+  [fail] firewalld service                   masked inactive                               loaded inactive
+  [fail] iptables service                    loaded active enabled                         unknown unknown unknown
