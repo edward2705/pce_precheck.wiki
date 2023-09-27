@@ -14,7 +14,7 @@ The utility tool validate the following pre-requisites requirements.
 
 == Example Output
 
-=== # ./pce_precheck  core 2x2small
+=== # pce_precheck  core 2x2small
 
   Note: To run a python file
   # python pce_precheck.py core 2x2small
