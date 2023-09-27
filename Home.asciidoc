@@ -7,10 +7,10 @@ The utility tool validate the following pre-requisites requirements.
 
 Usage: pce_precheck <node type> [<mnc size>]
 
-Check compatibility with Illumio PCE version 19.3 20.0
+  Check compatibility with Illumio PCE version 19.3 20.0
 
-<node type>  One of: snc, core, data
-<mnc size>   One of: 2x2small, 2x2large, 4x2
-             (for core or data nodes only; omit for snc)
+  <node type>  One of: snc, core, data
+  <mnc size>   One of: 2x2small, 2x2large, 4x2
+               (for core or data nodes only; omit for snc)
 
 
